@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Report Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Generate Financial Report</h2>
+
+    <!-- Report Type -->
+    <div class="input-group">
+      <label>Report Type</label>
+      <div class="toggle-group">
+        <button class="toggle active" data-type="P&L">P&L</button>
+        <button class="toggle" data-type="Balance Sheet">Balance Sheet</button>
+        <button class="toggle" data-type="Cash Flow">Cash Flow</button>
+      </div>
+    </div>
+
+    <!-- Reporting Year -->
+    <div class="input-group">
+      <label>Reporting Year</label>
+      <select id="reportYear">
+        <option value="">Select Year</option>
+        <option>2025</option>
+        <option>2024</option>
+        <option>2023</option>
+      </select>
+    </div>
+
+    <!-- Client Name or ID -->
+    <div class="input-group">
+      <label>Client Name or ID</label>
+      <input type="text" id="clientName" placeholder="Enter client name or ID">
+    </div>
+
+    <!-- Action Button -->
+    <button id="generateBtn">Generate Report</button>
+
+    <!-- Bonus Feature: Quick Summary -->
+    <div id="summary" class="hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

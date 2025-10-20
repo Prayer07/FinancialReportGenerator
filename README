@@ -1,0 +1,59 @@
+End-to-End Financial Report Generator
+Technical Assessment Kokoodi
+Submitted by: [Okechukwu Ezenwa Prince]  
+Date: [20th Oct 2025]
+
+
+Part 1: UI/UX & Modern Frontend
+
+A clean, mobile-first UI designed for a narrow (≈350px) Office Task Pane.  
+The interface allows the user to:
+- Select a Report Type (P&L, Balance Sheet, or Cash Flow)
+- Choose a Reporting Year
+- Enter a Client Name or ID
+- Generate the report via a clear action button.
+
+Files
+- frontend/index.html: HTML layout
+- frontend/style.css: Styling (modern, minimal, mobile-first)
+- frontend/script.js: Interactive logic
+
+
+Part 2: Agent Logic & Frontend-to-Backend Interface
+
+Function: prepareAgentRequest()
+The function:
+1. Collects input values from the UI  
+2. Validates that all fields are filled  
+3. Returns a JSON payload for backend processing  
+
+```js
+function prepareAgentRequest(reportType, year, clientName) {
+  if (!reportType || !year || !clientName) {
+    alert("Please fill out all fields before generating the report.");
+    return null;
+  }
+
+  const data = {
+    reportType,
+    year,
+    clientName
+  };
+
+  console.log("Prepared JSON payload:", data);
+  return data;
+}
+
+Hypothetical API Endpoint
+POST https://api.kokoodi.com/report/generate
+
+Backend Agent Role:
+The backend receives this payload, validates the client and year, and triggers a C#/OpenXML service to generate a Word document. Once completed, the backend sends a file link or attaches the generated report. This separation ensures the frontend stays light, while the backend securely performs file creation and storage.
+
+
+Part 3: Architectural Explanation:
+The C#/OpenXML process runs on the server because document generation requires access to the full OpenXML SDK, which is not supported in a browser environment. Running it on the backend ensures better performance, security, and file handling, while the frontend (JavaScript/Office.js) only sends lightweight user commands. This separation allows the client UI to stay fast and responsive, while the server handles the heavy lifting of creating and saving Word documents.
+
+Part 4: Bonus Feature
+Feature: "Summary Preview" — once all inputs are valid, the UI displays a preview summary (report type, year, and client) before sending.  
+Value: This helps users confirm their selections, reducing mistakes and improving workflow confidence.
